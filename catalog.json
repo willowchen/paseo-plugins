@@ -4,7 +4,7 @@
     "name": "Willow Paseo Plugins",
     "url": "https://paseo.willow.fun/plugins"
   },
-  "artifactRemote": "https://git.willow.fun/willow/paseo-plugins.git",
+  "artifactRemote": "https://github.com/willowchen/paseo-plugins.git",
   "categories": [
     { "slug": "git", "label": "Git", "description": "Git status, diffs, commits, and repository workflows." },
     { "slug": "sidebar", "label": "Sidebar", "description": "Sidebar views, badges, and navigation." },

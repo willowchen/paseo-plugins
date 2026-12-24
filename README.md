@@ -3,7 +3,7 @@
 Self-hosted Paseo plugin registry and vendored plugin sources.
 
 - Registry base: `https://paseo.willow.fun/plugins`
-- Plugin source repository: `https://git.willow.fun/willow/paseo-plugins.git` (public, anonymous HTTPS)
+- Plugin source repository: `https://github.com/willowchen/paseo-plugins.git` (public, anonymous HTTPS)
 - Paseo registry layout:
   - `https://paseo.willow.fun/plugins/index.json`
   - `https://paseo.willow.fun/plugins/plugins/<owner>/<slug>.json`
@@ -27,7 +27,7 @@ The generated git artifact points at a commit in this repository:
 ```json
 {
   "kind": "git",
-  "remote": "https://git.willow.fun/willow/paseo-plugins.git",
+  "remote": "https://github.com/willowchen/paseo-plugins.git",
   "commit": "<commit that contains sources/...>",
   "pluginPath": "sources/xcspl/repo-tree"
 }
@@ -76,7 +76,7 @@ Enable plugins in **Settings → Plugins** (or set `pluginsEnabled` in `~/.paseo
 ```bash
 paseo plugin add xcspl/repo-tree
 # or bypass the registry with an explicit public Git source:
-paseo plugin add git:https://git.willow.fun/willow/paseo-plugins.git:sources/xcspl/repo-tree --ref <commit>
+paseo plugin add git:https://github.com/willowchen/paseo-plugins.git:sources/xcspl/repo-tree --ref <commit>
 ```
 
 The daemon needs `git` on PATH. Public HTTPS clone requires no token or SSH key. Once installed,
@@ -87,5 +87,5 @@ loading/reloading uses the local copy in `~/.paseo/plugins`; updates only touch 
 ```bash
 curl -fsSL https://paseo.willow.fun/plugins/index.json | python -m json.tool | head -40
 curl -fsSL https://paseo.willow.fun/plugins/plugins/xcspl/repo-tree.json | python -m json.tool | head -40
-git ls-remote https://git.willow.fun/willow/paseo-plugins.git main
+git ls-remote https://github.com/willowchen/paseo-plugins.git main
 ```
