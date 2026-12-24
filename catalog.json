@@ -12,8 +12,20 @@
     { "slug": "themes", "label": "Themes", "description": "App color themes." },
     { "slug": "providers", "label": "Providers", "description": "Agent providers, models, and usage sources." }
   ],
-  "featured": ["xcspl/repo-tree"],
+  "featured": ["ysydhc/multi-repo-diff", "xcspl/repo-tree"],
   "plugins": [
+    {
+      "id": "ysydhc/multi-repo-diff",
+      "enabled": true,
+      "pluginPath": "sources/ysydhc/multi-repo-diff",
+      "metadata": "metadata/ysydhc/multi-repo-diff.json",
+      "upstream": {
+        "repository": "https://github.com/ysydhc/multi-repo-diff",
+        "commit": "46d216726012e140027568f34078af305bfd227f",
+        "tag": "v0.1.0",
+        "pluginPath": "adapters/paseo"
+      }
+    },
     {
       "id": "xcspl/repo-tree",
       "enabled": true,

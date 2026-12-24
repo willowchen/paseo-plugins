@@ -37,7 +37,13 @@ The generated git artifact points at a commit in this repository:
 
 | Registry ID | Upstream | Pinned revision | Minimum Paseo |
 | --- | --- | --- | --- |
+| `ysydhc/multi-repo-diff` | https://github.com/ysydhc/multi-repo-diff (`adapters/paseo`) | `46d216726012e140027568f34078af305bfd227f` (`v0.1.0`) | `>=0.21.1` |
 | `xcspl/repo-tree` | https://github.com/xcspl/paseo-repo-tree | `64360c89d4cb6aea5f21fd7663c0e36a8645a7a4` (`v0.1.3`) | `>=0.18.2` |
+
+`ysydhc/multi-repo-diff` is the mobile-first multi-repository review panel: it scans a workspace
+folder up to two levels deep (plus symlinked repos, worktrees and submodules), shows uncommitted
+changes and feature-branch commits, supports inline comments with drift detection and batch
+send-to-agent, and switches to Files/Diff/Send tabs on narrow panes. Requires Paseo >=0.21.1.
 
 `xcspl/repo-tree` is read-only: file tree with per-repository branch/ahead-behind/change status,
 per-repository commit history, and commit message/file/diff details. It has no runtime dependencies.
@@ -74,9 +80,10 @@ cleanup keeps the `plugins` directory so this store survives future deployments.
 Enable plugins in **Settings → Plugins** (or set `pluginsEnabled` in `~/.paseo/config.json`), then:
 
 ```bash
+paseo plugin add ysydhc/multi-repo-diff
 paseo plugin add xcspl/repo-tree
 # or bypass the registry with an explicit public Git source:
-paseo plugin add git:https://github.com/willowchen/paseo-plugins.git:sources/xcspl/repo-tree --ref <commit>
+paseo plugin add git:https://github.com/willowchen/paseo-plugins.git:sources/ysydhc/multi-repo-diff --ref <commit>
 ```
 
 The daemon needs `git` on PATH. Public HTTPS clone requires no token or SSH key. Once installed,

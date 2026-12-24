@@ -8,7 +8,7 @@
 // Requirements on the build machine: Node 22+, curl and tar on PATH. The repository is public,
 // so GitHub downloads use plain HTTPS without credentials.
 import { execFileSync } from "node:child_process";
-import { cp, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,11 +47,29 @@ async function syncPlugin(entry) {
 
     const extract = path.join(work, "extract");
     await mkdir(extract, { recursive: true });
-    execFileSync("tar", ["-xzf", archive, "-C", extract], { stdio: "inherit" });
+    // Relative paths keep GNU tar from reading the Windows drive colon as a remote host.
+    execFileSync("tar", ["-xzf", "source.tar.gz", "-C", "extract"], {
+      cwd: work,
+      stdio: "inherit",
+    });
     const entries = await readdir(extract, { withFileTypes: true });
     const top = entries.filter((item) => item.isDirectory());
     if (top.length !== 1) throw new Error(`${entry.id}: unexpected archive layout`);
-    const extractedSource = path.join(extract, top[0].name);
+    const upstreamPluginPath = entry.upstream.pluginPath ?? "";
+    if (
+      upstreamPluginPath &&
+      (upstreamPluginPath.includes("\\") ||
+        upstreamPluginPath.startsWith("/") ||
+        upstreamPluginPath.split("/").some((part) => !part || part === "." || part === ".."))
+    ) {
+      throw new Error(`${entry.id}: invalid upstream.pluginPath: ${upstreamPluginPath}`);
+    }
+    const extractedSource = upstreamPluginPath
+      ? path.join(extract, top[0].name, ...upstreamPluginPath.split("/"))
+      : path.join(extract, top[0].name);
+    if (!(await stat(extractedSource)).isDirectory()) {
+      throw new Error(`${entry.id}: upstream.pluginPath is not a directory: ${upstreamPluginPath}`);
+    }
 
     const destination = path.join(ROOT, entry.pluginPath);
     await rm(destination, { recursive: true, force: true });
