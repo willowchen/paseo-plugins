@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "registry": {
+    "name": "Willow Paseo Plugins",
+    "url": "https://paseo.willow.fun/plugins"
+  },
+  "artifactRemote": "https://git.willow.fun/willow/paseo-plugins.git",
+  "categories": [
+    { "slug": "git", "label": "Git", "description": "Git status, diffs, commits, and repository workflows." },
+    { "slug": "sidebar", "label": "Sidebar", "description": "Sidebar views, badges, and navigation." },
+    { "slug": "workspaces", "label": "Workspaces", "description": "Workspace panels, organization, and review workflows." },
+    { "slug": "themes", "label": "Themes", "description": "App color themes." },
+    { "slug": "providers", "label": "Providers", "description": "Agent providers, models, and usage sources." }
+  ],
+  "featured": ["xcspl/repo-tree"],
+  "plugins": [
+    {
+      "id": "xcspl/repo-tree",
+      "enabled": true,
+      "pluginPath": "sources/xcspl/repo-tree",
+      "metadata": "metadata/xcspl/repo-tree.json",
+      "upstream": {
+        "repository": "https://github.com/xcspl/paseo-repo-tree",
+        "commit": "64360c89d4cb6aea5f21fd7663c0e36a8645a7a4",
+        "tag": "v0.1.3"
+      }
+    }
+  ]
+}
