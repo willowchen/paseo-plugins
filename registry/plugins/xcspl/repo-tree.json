@@ -19,8 +19,8 @@
   },
   "artifact": {
     "kind": "git",
-    "remote": "https://git.willow.fun/willow/paseo-plugins.git",
-    "commit": "65698edf6e58b628b6c8ec6d0e6f9be16cbcbbf7",
+    "remote": "https://github.com/willowchen/paseo-plugins.git",
+    "commit": "bf7c9b5a041a2d9a5f82762143afe2e0c485623d",
     "pluginPath": "sources/xcspl/repo-tree"
   },
   "media": [
