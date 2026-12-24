@@ -14,9 +14,69 @@
       "slug": "sidebar",
       "label": "Sidebar",
       "description": "Sidebar views, badges, and navigation."
+    },
+    {
+      "slug": "workspaces",
+      "label": "Workspaces",
+      "description": "Workspace panels, organization, and review workflows."
     }
   ],
   "plugins": [
+    {
+      "id": "ysydhc/multi-repo-diff",
+      "name": "Multi-Repo Diff Review",
+      "description": "Review changes across multi-repo folders, symlinked repositories, and Git worktrees with inline comments and batch send-to-agent",
+      "translations": {
+        "zh-CN": {
+          "name": "多仓联合 Diff 审查",
+          "description": "跨多仓库、软链接子仓与 Worktree 逐行挂批注并批量打回给智能体",
+          "media": [
+            "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/05-overview-unified-zh-CN.png"
+          ]
+        }
+      },
+      "requirements": {
+        "paseo": ">=0.21.1"
+      },
+      "categories": [
+        "git",
+        "workspaces"
+      ],
+      "author": {
+        "github": "ysydhc"
+      },
+      "repository": {
+        "url": "https://github.com/ysydhc/multi-repo-diff",
+        "commit": "46d216726012e140027568f34078af305bfd227f"
+      },
+      "artifact": {
+        "kind": "git",
+        "remote": "https://github.com/willowchen/paseo-plugins.git",
+        "commit": "e0b2c627c2fb91ac92f9467a1c5da4bc330e4d18",
+        "pluginPath": "sources/ysydhc/multi-repo-diff"
+      },
+      "media": [
+        "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/01-overview-unified-en.png",
+        "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/02-split-mobile-device-en.png",
+        "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/03-worktree-filter-popover-en.png",
+        "https://raw.githubusercontent.com/ysydhc/multi-repo-diff/assets/04-batch-dispatch-en.png"
+      ],
+      "scorecardSummary": {
+        "health": {
+          "grade": "excellent"
+        },
+        "review": {
+          "status": "passed",
+          "score": 4,
+          "noteCount": 0
+        }
+      },
+      "submittedAt": "2026-12-21T11:55:40.000Z",
+      "reviewedAt": "2026-12-23T10:04:30.000Z",
+      "updatedAt": "2026-12-23T10:04:30.000Z",
+      "publishedAt": "2026-12-23T03:58:46.000Z",
+      "installs": 4
+    },
     {
       "id": "xcspl/repo-tree",
       "name": "Repo Tree",
@@ -39,7 +99,7 @@
       "artifact": {
         "kind": "git",
         "remote": "https://github.com/willowchen/paseo-plugins.git",
-        "commit": "bf7c9b5a041a2d9a5f82762143afe2e0c485623d",
+        "commit": "e0b2c627c2fb91ac92f9467a1c5da4bc330e4d18",
         "pluginPath": "sources/xcspl/repo-tree"
       },
       "media": [
@@ -64,7 +124,8 @@
     }
   ],
   "featured": [
+    "ysydhc/multi-repo-diff",
     "xcspl/repo-tree"
   ],
-  "generatedAt": "2026-12-24T09:50:40.812Z"
+  "generatedAt": "2026-12-24T10:18:25.380Z"
 }
