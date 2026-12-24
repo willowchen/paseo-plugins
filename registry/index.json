@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "registry": {
+    "name": "Willow Paseo Plugins",
+    "url": "https://paseo.willow.fun/plugins"
+  },
+  "categories": [
+    {
+      "slug": "git",
+      "label": "Git",
+      "description": "Git status, diffs, commits, and repository workflows."
+    },
+    {
+      "slug": "sidebar",
+      "label": "Sidebar",
+      "description": "Sidebar views, badges, and navigation."
+    }
+  ],
+  "plugins": [
+    {
+      "id": "xcspl/repo-tree",
+      "name": "Repo Tree",
+      "description": "A file tree with git status for every repo in the workspace, including subfolders: branch, ahead/behind and changes",
+      "requirements": {
+        "paseo": ">=0.18.2"
+      },
+      "categories": [
+        "git",
+        "sidebar"
+      ],
+      "author": {
+        "github": "xcspl",
+        "name": "Xynocast Consultancy Services"
+      },
+      "repository": {
+        "url": "https://github.com/xcspl/paseo-repo-tree",
+        "commit": "64360c89d4cb6aea5f21fd7663c0e36a8645a7a4"
+      },
+      "artifact": {
+        "kind": "git",
+        "remote": "https://git.willow.fun/willow/paseo-plugins.git",
+        "commit": "65698edf6e58b628b6c8ec6d0e6f9be16cbcbbf7",
+        "pluginPath": "sources/xcspl/repo-tree"
+      },
+      "media": [
+        "https://r2.xynocast.com/files/paseo-repo-tree/window-v1.webp",
+        "https://r2.xynocast.com/files/paseo-repo-tree/panel-v1.webp"
+      ],
+      "scorecardSummary": {
+        "health": {
+          "grade": "excellent"
+        },
+        "review": {
+          "status": "passed",
+          "score": 4,
+          "noteCount": 0
+        }
+      },
+      "submittedAt": "2026-12-01T04:12:14.000Z",
+      "reviewedAt": "2026-12-02T04:02:27.000Z",
+      "updatedAt": "2026-12-02T04:02:27.000Z",
+      "publishedAt": "2026-12-01T06:05:08.000Z",
+      "installs": 18
+    }
+  ],
+  "featured": [
+    "xcspl/repo-tree"
+  ],
+  "generatedAt": "2026-12-24T09:45:43.030Z"
+}

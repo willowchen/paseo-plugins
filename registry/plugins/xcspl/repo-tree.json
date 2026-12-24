@@ -1,0 +1,133 @@
+{
+  "id": "xcspl/repo-tree",
+  "name": "Repo Tree",
+  "description": "A file tree with git status for every repo in the workspace, including subfolders: branch, ahead/behind and changes",
+  "requirements": {
+    "paseo": ">=0.18.2"
+  },
+  "categories": [
+    "git",
+    "sidebar"
+  ],
+  "author": {
+    "github": "xcspl",
+    "name": "Xynocast Consultancy Services"
+  },
+  "repository": {
+    "url": "https://github.com/xcspl/paseo-repo-tree",
+    "commit": "64360c89d4cb6aea5f21fd7663c0e36a8645a7a4"
+  },
+  "artifact": {
+    "kind": "git",
+    "remote": "https://git.willow.fun/willow/paseo-plugins.git",
+    "commit": "65698edf6e58b628b6c8ec6d0e6f9be16cbcbbf7",
+    "pluginPath": "sources/xcspl/repo-tree"
+  },
+  "media": [
+    "https://r2.xynocast.com/files/paseo-repo-tree/window-v1.webp",
+    "https://r2.xynocast.com/files/paseo-repo-tree/panel-v1.webp"
+  ],
+  "scorecardSummary": {
+    "health": {
+      "grade": "excellent"
+    },
+    "review": {
+      "status": "passed",
+      "score": 4,
+      "noteCount": 0
+    }
+  },
+  "submittedAt": "2026-12-01T04:12:14.000Z",
+  "reviewedAt": "2026-12-02T04:02:27.000Z",
+  "updatedAt": "2026-12-02T04:02:27.000Z",
+  "publishedAt": "2026-12-01T06:05:08.000Z",
+  "installs": 18,
+  "readme": "Repo Tree is a file tree that shows git status. It suits a workspace that is a folder of projects, such as `~/code` with a dozen repositories in it, where Paseo's own Files tree shows no git information for the repos inside.\n\n## What you see\n\n- **Repo Tree panel** in the Explorer (open it with *Open Repo Tree* in the Command Center). It looks and browses like the Files tree. A repository folder shows its branch and marks for commits ahead of upstream (`↑n`), behind (`↓n`), no upstream branch (`⊘`) and changed files (`●n`). A plain folder that contains repositories shows how many it holds and how many need attention. Inside a repository, changed files are coloured and lettered: `M` modified, `U` untracked, `A` added, `D` deleted; folders with changes get a dot.\n- **History pane** at the bottom of the panel shows recent commits (short hash, 24-hour local time, author) for any repository selected from the dropdown or by clicking a git repo folder in the tree. Hovering previews the commit subject and clicking opens a modal with the full message, changed files, and diff.\n- **Sidebar badges** under a workspace that holds two or more repositories: how many have changes, how many are ahead or behind, or `N clean`.\n\nClicking a folder expands it; the expanded folders are remembered per tab. Clicking a file opens it in Paseo's editor on Paseo 0.18.3 and later; on older versions it copies the file's path. Long-press any row to copy its path.\n\n## How it works\n\nThe daemon finds repositories (folders containing `.git`) up to three levels below the workspace folder for the roll-ups and badges, skipping hidden folders, symlinks, `node_modules` and similar build or dependency folders, and folders whose name starts with `OneDrive`. Deeper repositories get their status when you browse to them. For each repository it runs `git symbolic-ref`, `git rev-list --left-right --count HEAD...@{upstream}` and `git status --porcelain` with optional locks off, six at a time, cached for 10 seconds. Open folders refresh every 15 to 20 seconds; the refresh button rescans immediately.\n\n## Requirements and limits\n\n- `git` on the daemon's PATH. Paseo 0.18.2 or later.\n- Ahead and behind counts compare against the upstream branch as last fetched. The plugin never fetches, pulls or writes to a repository, and it is a viewer: no rename, move or delete.\n- It reads only local files and git state and sends nothing over the network.\n",
+  "health": {
+    "grade": "excellent",
+    "summary": "Actively maintained with complete listing metadata.",
+    "signals": [
+      {
+        "id": "hygiene",
+        "summary": "Overview, 2 screenshots, and Paseo version requirement present."
+      },
+      {
+        "id": "maintenance",
+        "summary": "Last repository push 3 weeks ago. Last registry update 3 weeks ago. 2 published revisions."
+      },
+      {
+        "id": "responsiveness",
+        "summary": "No open issues on the source repository."
+      },
+      {
+        "id": "adoption",
+        "summary": "18 installations."
+      }
+    ]
+  },
+  "review": {
+    "status": "passed",
+    "score": 4,
+    "reviewedAt": "2026-12-02T04:02:27.000Z",
+    "reviewUrl": "https://github.com/getpaseo/plugins/pull/4008",
+    "platforms": [
+      "desktop",
+      "web",
+      "ios",
+      "android"
+    ],
+    "notes": [],
+    "passed": [
+      {
+        "id": "integrity",
+        "summary": "The pinned commit 64360c8 is tag v0.1.3 and descends from the previously reviewed v0.1.2."
+      },
+      {
+        "id": "dependencies",
+        "summary": "No runtime dependencies were added; the lockfile is unchanged and only covers development type-checking tools."
+      },
+      {
+        "id": "obfuscation",
+        "summary": "Readable TypeScript source with no bundled, minified or obfuscated code."
+      },
+      {
+        "id": "network",
+        "summary": "Makes no network requests."
+      }
+    ],
+    "capabilities": [
+      {
+        "id": "cap.subprocesses",
+        "label": "Local commands",
+        "summary": "Runs read-only git commands in the repositories inside your workspace to show status and commit history.",
+        "details": "server/scan.ts runs execFile(\"git\", ...) without a shell: symbolic-ref, rev-list, status, and for the History pane log, show and diff-tree. Commit hashes are checked against a hex pattern before use."
+      },
+      {
+        "id": "cap.filesystem",
+        "label": "Workspace files",
+        "summary": "Lists folders in your workspace and finds repositories up to three levels deep; it never writes files.",
+        "details": "server/scan.ts listDir and scanRepos."
+      }
+    ]
+  },
+  "history": [
+    {
+      "label": "v0.1.3",
+      "kind": "git",
+      "commit": "64360c89d4cb6aea5f21fd7663c0e36a8645a7a4",
+      "tag": "v0.1.3",
+      "publishedAt": "2026-12-02T04:02:27.000Z",
+      "url": "https://github.com/xcspl/paseo-repo-tree/releases/tag/v0.1.3",
+      "reviewUrl": "https://github.com/getpaseo/plugins/pull/4008"
+    },
+    {
+      "label": "v0.1.2",
+      "kind": "git",
+      "commit": "65ec69f9d901c61678c2ed0a535fa40b76e79037",
+      "tag": "v0.1.2",
+      "publishedAt": "2026-12-01T06:05:08.000Z",
+      "url": "https://github.com/xcspl/paseo-repo-tree/releases/tag/v0.1.2",
+      "reviewUrl": "https://github.com/getpaseo/plugins/pull/3874"
+    }
+  ]
+}
