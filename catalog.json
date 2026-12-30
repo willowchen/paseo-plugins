@@ -21,8 +21,7 @@
       "metadata": "metadata/ysydhc/multi-repo-diff.json",
       "upstream": {
         "repository": "https://github.com/ysydhc/multi-repo-diff",
-        "commit": "46d216726012e140027568f34078af305bfd227f",
-        "tag": "v0.1.0",
+        "commit": "d00dfb8519e449d20fcf05481c46c1b055d70c58",
         "pluginPath": "adapters/paseo"
       }
     },
