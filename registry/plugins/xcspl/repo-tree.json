@@ -20,7 +20,7 @@
   "artifact": {
     "kind": "git",
     "remote": "https://github.com/willowchen/paseo-plugins.git",
-    "commit": "e0b2c627c2fb91ac92f9467a1c5da4bc330e4d18",
+    "commit": "988a15671226af7e5531ed80a2540274e3668743",
     "pluginPath": "sources/xcspl/repo-tree"
   },
   "media": [

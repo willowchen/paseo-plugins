@@ -47,12 +47,12 @@
       },
       "repository": {
         "url": "https://github.com/ysydhc/multi-repo-diff",
-        "commit": "46d216726012e140027568f34078af305bfd227f"
+        "commit": "d00dfb8519e449d20fcf05481c46c1b055d70c58"
       },
       "artifact": {
         "kind": "git",
         "remote": "https://github.com/willowchen/paseo-plugins.git",
-        "commit": "e0b2c627c2fb91ac92f9467a1c5da4bc330e4d18",
+        "commit": "988a15671226af7e5531ed80a2540274e3668743",
         "pluginPath": "sources/ysydhc/multi-repo-diff"
       },
       "media": [
@@ -75,7 +75,7 @@
       "reviewedAt": "2026-12-23T10:04:30.000Z",
       "updatedAt": "2026-12-23T10:04:30.000Z",
       "publishedAt": "2026-12-23T03:58:46.000Z",
-      "installs": 4
+      "installs": 10
     },
     {
       "id": "xcspl/repo-tree",
@@ -99,7 +99,7 @@
       "artifact": {
         "kind": "git",
         "remote": "https://github.com/willowchen/paseo-plugins.git",
-        "commit": "e0b2c627c2fb91ac92f9467a1c5da4bc330e4d18",
+        "commit": "988a15671226af7e5531ed80a2540274e3668743",
         "pluginPath": "sources/xcspl/repo-tree"
       },
       "media": [
@@ -127,5 +127,5 @@
     "ysydhc/multi-repo-diff",
     "xcspl/repo-tree"
   ],
-  "generatedAt": "2026-12-24T10:18:25.380Z"
+  "generatedAt": "2026-12-30T04:28:26.290Z"
 }
